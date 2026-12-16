@@ -1,0 +1,29 @@
+# Node / Electron
+node_modules/
+app/node_modules/
+app/dist/
+dist/
+
+# Firmware images and bundled flasher (produced in CI / local pack)
+app/firmware/*.bin
+app/firmware/esptool.exe
+app/firmware/esptool-windows-amd64/
+
+# PlatformIO
+.pio/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editor / OS
+.vscode/
+.idea/
+*.log
+Thumbs.db
+Desktop.ini
+.DS_Store
+ehthumbs.db
+$RECYCLE.BIN/
