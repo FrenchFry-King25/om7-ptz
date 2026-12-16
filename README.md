@@ -6,7 +6,7 @@ A Windows app that points an iPhone on a DJI Osmo Mobile 7 from across a room, o
 
 ## Why this exists
 
-Future [Mars](https://mars.cs.virginia.edu/) meetings need a camera that someone in the room can leave on a gimbal, while someone else aims it. Jingyi Li is often in Spain. This stack lets a person on a Windows PC pan and tilt that iPhone so Jingyi (or anyone else on the call) can look around the table without asking someone to walk over and nudge the phone.
+Future [MARS](https://marsatuva.edu/) meetings need a camera that someone in the room can leave on a gimbal, while someone else aims it. Jingyi Li is often in Spain. This stack lets a person on a Windows PC pan and tilt that iPhone so Jingyi (or anyone else on the call) can look around the table without asking someone to walk over and nudge the phone.
 
 The PC never talks to DJI’s app. An ESP32 sits on USB, pretends to be a BLE remote, and moves the Osmo Mobile 7. Zoom still lives on the iPhone (the gimbal motors only pan, tilt, and roll).
 
