@@ -10,7 +10,7 @@ Future [Mars](https://mars.cs.virginia.edu/) meetings need a camera that someone
 
 The PC never talks to DJI’s app. An ESP32 sits on USB, pretends to be a BLE remote, and moves the Osmo Mobile 7. Zoom still lives on the iPhone (the gimbal motors only pan, tilt, and roll).
 
-Typical setup: iPhone  in the clamp, OM 7 on a table, ESP32 plugged into the Windows machine that is already in the Zoom or Teams call. Point the stick. The meeting sees what the phone sees.
+Typical setup: iPhone in the clamp, OM 7 on a table, ESP32 plugged into the Windows machine that is already in the Zoom or Teams call. Point the stick. The meeting sees what the phone sees.
 
 ## Hardware
 
