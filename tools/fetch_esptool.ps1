@@ -22,4 +22,6 @@ $exe = Get-ChildItem $dest -Recurse -Filter "esptool.exe" | Select-Object -First
 if (-not $exe) { throw "esptool.exe not found inside $ZipName" }
 Copy-Item $exe.FullName (Join-Path $dest "esptool.exe") -Force
 Remove-Item $zip -Force
-Write-Host "Installed $($exe.FullName) as app/firmware/esptool.exe ($Version)"
+if (Test-Path $extract) { Remove-Item -Recurse -Force $extract }
+Get-ChildItem $dest -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -like "esptool*" } | ForEach-Object { Remove-Item -Recurse -Force $_.FullName }
+Write-Host "Installed esptool.exe ($Version) in app/firmware"

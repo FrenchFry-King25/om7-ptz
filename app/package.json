@@ -13,7 +13,7 @@
   },
   "scripts": {
     "start": "electron .",
-    "pack": "electron-builder --win nsis portable --x64 --config.directories.output=%LOCALAPPDATA%\\om7-ptz-dist"
+    "pack": "electron-builder --win nsis portable --x64 --publish never --config.directories.output=%LOCALAPPDATA%\\om7-ptz-dist"
   },
   "devDependencies": {
     "electron": "^33.2.1",
@@ -23,6 +23,8 @@
     "appId": "local.om7.ptz",
     "productName": "OM7 PTZ",
     "copyright": "Copyright (c) 2026 Amith Polineni",
+    "publish": null,
+    "forceCodeSigning": false,
     "directories": {
       "output": "dist"
     },
