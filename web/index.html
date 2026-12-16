@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OM 7 PTZ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>OM 7 PTZ</h1>
+    <div class="status">
+      <span id="serialDot" class="dot"></span><span id="serialText">Serial: closed</span>
+      <span id="linkDot" class="dot"></span><span id="linkText">Gimbal: idle</span>
+      <span id="telText" class="tel"></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel wide setup" id="setupPanel">
+      <h2>Get started</h2>
+      <p class="lead" id="setupLead">Follow these steps. The app connects on its own once the hardware is ready.</p>
+      <ol class="steps" id="setupSteps">
+        <li id="stepUsb"><strong>Plug in the ESP32</strong> with a data USB cable. Windows should show a Silicon Labs CP210x COM port. If it does not, install the CP210x driver from Silicon Labs.</li>
+        <li id="stepGimbal"><strong>Power the Osmo Mobile 7</strong> and fold it open. Close DJI Mimo and turn off Bluetooth on the iPhone so the gimbal is free. Only one device can talk to it at a time.</li>
+        <li id="stepSerial"><strong>Wait for Serial: open.</strong> In this app that happens automatically. In a browser, click Open serial and pick the CP210x device.</li>
+        <li id="stepBle"><strong>Wait for Gimbal: ready.</strong> The app scans and connects. If nothing named OM7 appears, press the gimbal Bluetooth button and click Scan 5 s.</li>
+        <li id="stepDrive"><strong>Move it.</strong> Drag the pan/tilt pad, or use WASD / arrow keys. Space stops. R recenters. P starts a left-right sweep.</li>
+      </ol>
+      <details>
+        <summary>If something is stuck</summary>
+        <ul class="help">
+          <li><strong>Serial stays closed:</strong> unplug USB, close any other serial monitor, plug back in. The app retries on its own.</li>
+          <li><strong>Gimbal never becomes ready:</strong> the phone is probably still connected. Forget or disconnect the gimbal in iOS Bluetooth, then wait a few seconds.</li>
+          <li><strong>Windows SmartScreen:</strong> More info, then Run anyway. This build is unsigned.</li>
+          <li><strong>Re-flash ESP:</strong> only if the board will not boot. Keep the USB cable in, click Re-flash ESP, wait about 30 seconds. A bad flash is usually fixed by flashing again.</li>
+          <li>This project is unofficial and is not affiliated with or endorsed by DJI.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="panel">
+      <h2>Bridge</h2>
+      <div class="row">
+        <button id="openBtn">Open serial (ESP32 / CP210x)</button>
+        <button id="closeBtn" disabled>Close</button>
+      </div>
+      <div class="row">
+        <button id="scanBtn" disabled>Scan 5 s</button>
+        <button id="autoBtn" disabled>Connect best match</button>
+        <button id="discBtn" disabled>Disconnect</button>
+      </div>
+      <div class="row app-only" id="flashRow" hidden>
+        <button id="flashBtn">Re-flash ESP</button>
+        <span id="flashStatus" class="hint"></span>
+      </div>
+      <div class="progress app-only" id="flashBar" hidden><div id="flashFill"></div></div>
+      <ul id="devList" class="devlist"></ul>
+      <div class="row">
+        <label>Motion encoder
+          <select id="encSel" disabled>
+            <option value="12">0x0C speed control (OM2-OM4)</option>
+            <option value="1">0x01 PWM control</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Pan / Tilt</h2>
+      <div id="stick" class="stick"><div id="knob" class="knob"></div></div>
+      <div class="row">
+        <label>Max speed <input id="maxSpeed" type="range" min="5" max="180" value="60"> <span id="maxSpeedVal">60</span> deg/s</label>
+      </div>
+      <div class="row">
+        <label>Roll <input id="roll" type="range" min="-100" max="100" value="0"></label>
+      </div>
+      <div class="row">
+        <label><input id="invPan" type="checkbox"> Invert pan</label>
+        <label><input id="invTilt" type="checkbox"> Invert tilt</label>
+      </div>
+      <div class="row">
+        <button id="recenterBtn" disabled>Recenter (R)</button>
+        <button id="stopBtn" disabled>Stop (Space)</button>
+      </div>
+      <p class="hint">Keys: WASD or arrows pan/tilt, Q/E roll, Shift = 2x, P = sweep.</p>
+      <div class="readout" id="spReadout">yaw 0.0 pitch 0.0 roll 0.0 deg/s</div>
+    </section>
+
+    <section class="panel">
+      <h2>Pan sweep</h2>
+      <div class="row">
+        <button id="sweepBtn" class="toggle" disabled>Sweep: OFF</button>
+        <span id="sweepPeriod" class="hint"></span>
+      </div>
+      <div class="row">
+        <label>Width &plusmn; <input id="sweepWidth" type="range" min="5" max="170" value="45"> <span id="sweepWidthVal">45</span> deg</label>
+      </div>
+      <div class="row">
+        <label>Peak speed <input id="sweepSpeed" type="range" min="5" max="90" value="20"> <span id="sweepSpeedVal">20</span> deg/s</label>
+      </div>
+      <p class="hint">Pans left and right around the current heading until toggled off. Touching the stick, Stop, Recenter or an angle move also ends it.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Angle move</h2>
+      <div class="grid">
+        <label>Yaw <input id="angYaw" type="number" value="0" step="1"></label>
+        <label>Pitch <input id="angPitch" type="number" value="0" step="1"></label>
+        <label>Roll <input id="angRoll" type="number" value="0" step="1"></label>
+        <label>Time (s) <input id="angTime" type="number" value="1" min="0.1" max="25.5" step="0.1"></label>
+      </div>
+      <div class="row">
+        <label><input id="angRel" type="checkbox" checked> Relative</label>
+        <button id="angBtn" disabled>Go</button>
+      </div>
+
+      <h2>Zoom (iPhone)</h2>
+      <div class="row">
+        <label>Zoom <input id="zoom" type="range" min="-127" max="127" value="0" disabled></label>
+      </div>
+      <p class="hint">Not wired yet: the gimbal has no zoom. A later phase adds BLE HID volume keys or a camera-app API.</p>
+    </section>
+
+    <section class="panel wide">
+      <h2>Log <button id="clearBtn" class="small">Clear</button></h2>
+      <pre id="log"></pre>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

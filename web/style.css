@@ -1,0 +1,170 @@
+:root {
+  --bg: #111418;
+  --panel: #1b2027;
+  --line: #2c333d;
+  --text: #e6e9ee;
+  --muted: #8a94a3;
+  --accent: #3fa7ff;
+  --ok: #3ccf7a;
+  --warn: #f0b429;
+  --bad: #ef5350;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.4 system-ui, "Segoe UI", sans-serif;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+h1 { font-size: 18px; margin: 0; }
+h2 { font-size: 14px; margin: 0 0 10px; color: var(--muted); font-weight: 600; }
+
+.status { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tel { color: var(--muted); margin-left: 12px; font-family: ui-monospace, Consolas, monospace; }
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bad);
+  display: inline-block;
+}
+.dot.ok { background: var(--ok); }
+.dot.busy { background: var(--warn); }
+
+main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+  padding: 16px 20px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+}
+.panel.wide { grid-column: 1 / -1; }
+
+.lead { margin: 0 0 12px; }
+.steps { margin: 0 0 12px; padding-left: 22px; }
+.steps li { margin: 8px 0; }
+.steps li.done { color: var(--ok); }
+.steps li.active { color: var(--warn); }
+.steps li.done::marker { content: "✓ "; }
+.help { color: var(--muted); margin: 8px 0 0; padding-left: 18px; }
+.help li { margin: 6px 0; }
+details summary { cursor: pointer; color: var(--accent); }
+
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.grid input { width: 100%; }
+
+button {
+  background: #26303b;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: 0.45; cursor: default; }
+button.small { padding: 2px 8px; font-size: 12px; margin-left: 8px; }
+button.toggle { min-width: 120px; font-weight: 600; }
+button.toggle.on { background: #1f4d33; border-color: var(--ok); color: #d6ffe6; }
+
+input[type="number"], select {
+  background: #11161c;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 4px 6px;
+}
+
+.devlist { list-style: none; padding: 0; margin: 8px 0; max-height: 180px; overflow: auto; }
+.devlist li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--line);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+}
+.devlist li.cand { color: var(--ok); }
+
+.stick {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  margin: 4px auto 12px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: radial-gradient(circle, #222a33 0%, #161b21 70%);
+  touch-action: none;
+  user-select: none;
+}
+.stick::before, .stick::after {
+  content: "";
+  position: absolute;
+  background: var(--line);
+}
+.stick::before { left: 50%; top: 10%; bottom: 10%; width: 1px; }
+.stick::after { top: 50%; left: 10%; right: 10%; height: 1px; }
+
+.knob {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  left: 88px;
+  top: 88px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hint { color: var(--muted); font-size: 12px; margin: 6px 0; }
+.readout { font-family: ui-monospace, Consolas, monospace; color: var(--muted); }
+
+.progress {
+  height: 8px;
+  background: #11161c;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+.progress > div {
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  transition: width 0.15s linear;
+}
+
+pre#log {
+  margin: 0;
+  height: 260px;
+  overflow: auto;
+  background: #0c0f13;
+  border-radius: 6px;
+  padding: 8px;
+  font-size: 12px;
+  white-space: pre-wrap;
+}
