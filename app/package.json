@@ -6,10 +6,10 @@
   "main": "main.js",
   "author": "Amith Polineni",
   "license": "MIT",
-  "homepage": "https://github.com/amithpolineni/om7-ptz",
+  "homepage": "https://github.com/FrenchFry-King25/om7-ptz",
   "repository": {
     "type": "git",
-    "url": "https://github.com/amithpolineni/om7-ptz.git"
+    "url": "https://github.com/FrenchFry-King25/om7-ptz.git"
   },
   "scripts": {
     "start": "electron .",
