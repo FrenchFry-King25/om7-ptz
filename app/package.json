@@ -1,0 +1,59 @@
+{
+  "name": "om7-ptz",
+  "productName": "OM7 PTZ",
+  "version": "0.1.0",
+  "description": "Unofficial Windows PTZ controller for DJI Osmo Mobile 7 using an ESP32 USB-to-BLE bridge",
+  "main": "main.js",
+  "author": "Amith Polineni",
+  "license": "MIT",
+  "homepage": "https://github.com/amithpolineni/om7-ptz",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/amithpolineni/om7-ptz.git"
+  },
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --win nsis portable --x64 --config.directories.output=%LOCALAPPDATA%\\om7-ptz-dist"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "local.om7.ptz",
+    "productName": "OM7 PTZ",
+    "copyright": "Copyright (c) 2026 Amith Polineni",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js"
+    ],
+    "extraResources": [
+      { "from": "../web", "to": "web" },
+      { "from": "firmware", "to": "firmware" },
+      { "from": "../LICENSE", "to": "LICENSE" },
+      { "from": "../THIRD_PARTY_NOTICES.md", "to": "THIRD_PARTY_NOTICES.md" },
+      { "from": "../licenses", "to": "licenses" }
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "OM7 PTZ",
+      "artifactName": "OM7-PTZ-${version}-win-x64-setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "OM7-PTZ-${version}-win-x64-portable.${ext}"
+    }
+  }
+}
